@@ -1,5 +1,6 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+const fade = (set, i) => set.forEach((f, j) => f.classList.toggle('on', j === i));
 const press = (list, i) => list.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
 
 // menu on small screens
@@ -9,12 +10,12 @@ menu.onclick = (e) => { if (e.target.closest('a, button')) menu.close(); };
 
 // hero: one app at a time, and the page takes its color
 const hero = $('.hero'), stage = $('.stage'), phones = $$('.phone', stage), picks = $$('.pick button');
-const pause = $('.pause');
+const pause = $('.pause'), fields = $$('.hero .fields i');
 let on = 0, playing = !still.matches, seen = true, timer;
 function show(i) {
   stage.classList.remove('first');
   phones.forEach((p, j) => p.classList.toggle('on', j === i));
-  hero.dataset.on = on = i;
+  fade(fields, on = i);
   press(picks, i);
 }
 function tick() {
@@ -30,7 +31,8 @@ new IntersectionObserver(([e]) => { seen = e.isIntersecting; tick(); }).observe(
 
 // Cologne: the season colors the section
 const cologne = $('.cologne'), seasons = $$('.seasons button'), names4 = $$('.names button');
-const season = (i) => { cologne.dataset.s = i; press(seasons, i); press(names4, i); };
+const tints = $$('.fields i', cologne);
+const season = (i) => { fade(tints, i); press(seasons, i); press(names4, i); };
 [seasons, names4].forEach((set) => set.forEach((b, i) => b.onclick = () => season(i)));
 
 // EcoMap: scan the item, then drop it in its bin
@@ -41,10 +43,12 @@ function sort(i) {
   clearTimeout(t1); clearTimeout(t2);
   press(things, i);
   bins.forEach((b) => b.classList.remove('open'));
-  items.forEach((it, j) => { it.classList.remove('drop'); it.classList.toggle('scan', j === i); });
+  items.forEach((it) => { it.className.baseVal = 'item back'; });
+  items[i].getBoundingClientRect(); // start from the middle, not from the last bin
+  items[i].className.baseVal = 'item scan';
   answer.textContent = 'Scanning…';
   t1 = setTimeout(() => { bins[i].classList.add('open'); answer.textContent = where[i]; }, still.matches ? 0 : 600);
-  t2 = setTimeout(() => { items[i].classList.add('drop'); t2 = setTimeout(() => { bins[i].classList.remove('open'); items[i].classList.remove('drop'); }, 900); }, still.matches ? 0 : 1000);
+  t2 = setTimeout(() => { items[i].classList.add('drop'); t2 = setTimeout(() => { bins[i].classList.remove('open'); items[i].className.baseVal = 'item back'; t2 = setTimeout(() => { items[i].className.baseVal = 'item scan'; }, 650); }, 900); }, still.matches ? 0 : 1000);
 }
 things.forEach((b, i) => b.onclick = () => sort(i));
 items[0].classList.add('scan');
@@ -55,23 +59,70 @@ eco.observe($('.eco .shot'));
 const rows = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); rows.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 $$('.row').forEach((r) => rows.observe(r));
 
-// scroll: header, letters that part, lines that slide into place, layers at different speeds
-const bar = $('.bar'), names = $$('.hero h1 span'), lines = $$('[data-slide]'), layers = $$('[data-y]');
-const wide = matchMedia('(min-width: 62rem)');
-let queued;
-function frame() {
-  queued = false;
-  const y = scrollY, h = innerHeight;
-  bar.classList.toggle('float', y > (wide.matches ? hero.offsetHeight - 90 : 40));
-  if (still.matches) return;
-  if (y < h * 1.2) {
-    names.forEach((n) => n.style.transform = wide.matches ? `translateX(${n.dataset.x * y * .12}px)` : '');
-    stage.style.transform = wide.matches ? `translateY(${y * -.1}px)` : '';
+// scroll: header, letters that part, lines that slide into place, layers at different speeds.
+// Positions are measured once; while scrolling only transforms change, and they ease towards their target.
+const bar = $('.bar'), wide = matchMedia('(min-width: 62rem)');
+const movers = [];
+const add = (el, target) => movers.push({ el, target, x: 0, y: 0 });
+let H = innerHeight, W = innerWidth, heroH = 0;
+const clamp = (n) => Math.max(0, Math.min(1, n));
+$$('.hero h1 span').forEach((el) => add(el, (y) => [wide.matches && y < heroH ? el.dataset.x * y * .12 : null, 0]));
+add(stage, (y) => [0, wide.matches && y < heroH ? y * -.1 : null]);
+$$('[data-slide]').forEach((el) => add(el, function (y) { const top = this.top - y; if (top < -H * .5 || top > H * 1.5) return null; const p = clamp((top - H * .45) / (H * .55)); return [el.dataset.slide * p * p * W * .5, 0]; }));
+$$('[data-y]').forEach((el) => add(el, function (y) { const top = this.top - y; if (top < -H || top > H * 1.2) return null; return [0, el.dataset.y * Math.max(0, top - H * .22) * 1.6]; }));
+function measure() {
+  H = innerHeight; W = innerWidth; heroH = hero.offsetHeight;
+  const base = $('#projects').getBoundingClientRect().top + scrollY;
+  let sum = base; const start = new Map();
+  $$('.project').forEach((p) => { start.set(p, sum); sum += p.offsetHeight; }); // sticky sections: where they would be
+  for (const m of movers) {
+    const box = m.el.closest('.project');
+    if (box) m.top = start.get(box) + m.el.parentElement.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    else { let t = 0; for (let e = m.el; e; e = e.offsetParent) t += e.offsetTop; m.top = t; }
   }
-  const all = lines.map((l) => l.offsetParent.getBoundingClientRect().top + l.offsetTop);
-  lines.forEach((l, i) => { const p = Math.max(0, Math.min(1, (all[i] - h * .45) / (h * .55))); l.style.transform = `translateX(${l.dataset.slide * p * p * innerWidth * .5}px)`; });
-  const boxes = layers.map((l) => l.parentElement.getBoundingClientRect());
-  layers.forEach((l, i) => { const b = boxes[i]; if (b.top < h && b.bottom > 0) { const p = Math.max(0, b.top - h * .22) / h; l.style.transform = `translateY(${l.dataset.y * p * h * 1.6}px)`; } });
 }
-const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); frame();
+let running = false, last = 0;
+function frame(now) {
+  const y = scrollY, k = 1 - Math.exp(-Math.min(50, now - last) / 80); last = now;
+  let busy = false;
+  for (const m of movers) {
+    const to = m.target(y); if (!to) continue;
+    const dx = (to[0] ?? m.x) - m.x, dy = (to[1] ?? m.y) - m.y;
+    if (Math.abs(dx) < .1 && Math.abs(dy) < .1) continue;
+    m.x += dx * k; m.y += dy * k; busy = true;
+    m.el.style.transform = `translate3d(${m.x.toFixed(2)}px, ${m.y.toFixed(2)}px, 0)`;
+  }
+  running = busy; if (busy) requestAnimationFrame(frame);
+}
+function wake() {
+  bar.classList.toggle('float', scrollY > (wide.matches ? heroH - 90 : 40));
+  if (!running && !still.matches) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+}
+addEventListener('scroll', wake, { passive: true });
+addEventListener('resize', () => { measure(); wake(); });
+measure(); wake();
+addEventListener('load', () => {
+  measure(); wake();
+  // decode the pictures and fetch the CV while the page is quiet, so neither has to wait later
+  const quiet = window.requestIdleCallback || ((f) => setTimeout(f, 600));
+  quiet(() => {
+    $$('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; i.decode().catch(() => {}); });
+    if (!navigator.connection?.saveData) fetch('David_Calvo_CV.pdf', { priority: 'low' }).catch(() => {});
+  });
+});
+
+// contact form: sent by FormSubmit to my inbox
+const form = $('.write'), note = $('.send p'), send = $('.send .btn');
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  send.disabled = true; send.textContent = 'Sending…'; note.textContent = '';
+  try {
+    const r = await fetch(form.action.replace('.co/', '.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const out = await r.json();
+    if (!r.ok || String(out.success) !== 'true') throw new Error(out.message);
+    form.reset(); note.textContent = 'Message sent. I will reply to your email.';
+  } catch {
+    note.textContent = 'The message could not be sent. Please write to dcalvoespases@gmail.com';
+  }
+  send.disabled = false; send.textContent = 'Contact';
+};
