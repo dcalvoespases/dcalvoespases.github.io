@@ -183,16 +183,23 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
 .end h2 { font-size: clamp(2.1rem, 4.6vw, 5rem); line-height: 1.04; letter-spacing: -.02em; max-width: 17em; }
 .mail { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.75rem; font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 550; }
 .mail:hover { text-decoration-thickness: 3px; }
-.write { margin-top: clamp(2.5rem, 5vw, 4.5rem); row-gap: 1.25rem; }
-.write > * { grid-column: 1 / span 5; }
-.write label { font-weight: 600; display: grid; gap: .45rem; }
-.write input, .write textarea { width: 100%; border: 0; border-radius: 0; background: #fff; color: var(--ink); font: 450 1.2rem/1.45 Archivo, Arial, sans-serif; padding: .85rem 1rem; }
-.write textarea { min-height: 12rem; resize: vertical; }
-.write input:focus-visible, .write textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; }
+/* no boxes: each field is a line of the page, written in the same large type as the rest */
+.write { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.write label, .send { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.write label { position: relative; align-items: baseline; border-bottom: 2px solid var(--ink); cursor: text; }
+.write label::after { content: ""; position: absolute; inset: auto 0 -2px; height: 6px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--out); }
+.write label:focus-within::after { transform: none; }
+.write span { grid-column: 1 / span 2; font-weight: 600; font-size: 1.15rem; }
+.write input, .write textarea { grid-column: 3 / -1; width: 100%; min-width: 0; border: 0; border-radius: 0; background: none; color: var(--ink); caret-color: #fff; font: 550 clamp(1.4rem, 2.5vw, 2.3rem)/1.25 Archivo, Arial, sans-serif; letter-spacing: -.015em; padding: 1.4rem 0; }
+.write textarea { display: block; resize: none; overflow: hidden; field-sizing: content; min-height: calc(2lh + 2.8rem); }
+.write ::placeholder { color: rgb(21 23 26 / .72); opacity: 1; }
+.write input:focus-visible, .write textarea:focus-visible { outline: 0; } /* the thick line marks the field */
+.write input:autofill { -webkit-text-fill-color: var(--ink); transition: background-color 9999s 9999s; } /* keep the page's color when the browser fills it in */
 .write .trap { display: none; }
-.send { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.send { align-items: center; margin-top: 1.75rem; }
+.send .btn { grid-column: 3 / span 2; justify-content: center; margin-right: 1.5rem; min-height: 3.75rem; font-size: 1.15rem; }
 .send .btn[disabled] { opacity: .65; transform: none; cursor: default; }
-.send p { font-weight: 550; flex: 1 1 16rem; }
+.send p { grid-column: 5 / -1; font-weight: 550; }
 .end nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); }
 .end nav .src { margin-left: auto; }
 
@@ -230,7 +237,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
   .row, .row.in { min-height: 0; padding-bottom: 2.6rem; }
   .row .t, .row.in .t { position: static; width: auto; } .row.in h3 { color: #fff; } .row.in .t > p:first-of-type { color: #c3c8cc; } .row.in .t p + p { margin-top: .2rem; }
   .span { top: auto; bottom: 1.4rem; height: .6rem; }
-  .track { margin-top: 1.5rem; z-index: 0; } .write > * { grid-column: 1 / -1; }
+  .track { margin-top: 1.5rem; z-index: 0; } .write span, .write input, .write textarea, .send .btn, .send p { grid-column: 1 / -1; } .write span { padding-top: 1.1rem; } .write input, .write textarea { padding: .35rem 0 1rem; } .write textarea { min-height: calc(2lh + 1.35rem); } .send { row-gap: .75rem; } .send .btn { margin: 0; }
   .skills dt, .skills dd { grid-column: 1 / -1; } .skills dt { padding: 0 0 .2rem; }
   .end nav .src { margin-left: 0; }
 }

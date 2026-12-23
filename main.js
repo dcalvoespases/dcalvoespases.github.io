@@ -113,6 +113,9 @@ addEventListener('load', () => {
 
 // contact form: sent by FormSubmit to my inbox
 const form = $('.write'), note = $('.send p'), send = $('.send .btn');
+// the message grows as it is written, also where field-sizing is not there yet
+const grow = () => { const t = form.message; if (CSS.supports('field-sizing', 'content')) return; t.style.height = 'auto'; t.style.height = `${t.scrollHeight}px`; };
+form.message.oninput = grow; form.addEventListener('reset', () => setTimeout(grow));
 form.onsubmit = async (e) => {
   e.preventDefault();
   send.disabled = true; send.textContent = 'Sending…'; note.textContent = '';
