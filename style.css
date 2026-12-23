@@ -109,6 +109,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
 .acb .shot { display: flex; justify-content: flex-end; align-items: flex-start; gap: 2.5%; }
 .acb .phone { flex: none; width: min(29%, 36svh); margin-top: 15%; }
 .acb .phone:nth-child(2) { margin-top: 7%; }
+.widget { width: min(100%, 25vw, 42svh); margin-bottom: clamp(1rem, 3svh, 2rem); filter: drop-shadow(0 1rem 1.4rem rgb(90 30 0 / .38)); }
 
 .cologne { --field: #1f3a70; --l: rgb(255 255 255 / .13); --sh: rgb(0 0 0 / .5); color: #fff; }
 .seasons { position: absolute; inset: 0; }
@@ -209,6 +210,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
   .project .cols { grid-template-rows: none; row-gap: 1.5rem; }
   .project h3 { font-size: min(16.5vw, 7.5rem); }
   .info { grid-column: 1 / -1; padding: 0; order: 2; } .shot { grid-column: 1 / -1; order: 3; }
+  .widget { width: min(100%, 22rem); margin-bottom: 1.5rem; }
   .acb .shot { justify-content: center; } .acb .phone { width: 31.6%; margin-top: 9%; } .acb .phone:nth-child(2) { margin-top: 0; }
   .cologne .shot > .seasons { position: relative; height: 98vw; } .seasons button { width: 43%; left: calc(var(--i) * 19%); top: 8%; }
   .seasons button[aria-pressed=true] { transform: translateY(-4%); z-index: 1; } .seasons button { transform: translateY(9%); }
