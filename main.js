@@ -32,7 +32,7 @@ new IntersectionObserver(([e]) => { seen = e.isIntersecting; tick(); }).observe(
 // Cologne: the season colors the section
 const cologne = $('.cologne'), seasons = $$('.seasons button'), names4 = $$('.names button');
 const tints = $$('.fields i', cologne);
-const season = (i) => { fade(tints, i); press(seasons, i); press(names4, i); };
+const season = (i) => { seasons.forEach((b, j) => b.style.setProperty('--z', 4 - Math.abs(i - j))); fade(tints, i); press(seasons, i); press(names4, i); };
 [seasons, names4].forEach((set) => set.forEach((b, i) => b.onclick = () => season(i)));
 
 // EcoMap: scan the item, then drop it in its bin
