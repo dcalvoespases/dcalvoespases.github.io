@@ -13,7 +13,7 @@ const hero = $('.hero'), stage = $('.stage'), phones = $$('.phone', stage), pick
 const pause = $('.pause'), fields = $$('.hero .fields i');
 let on = 0, playing = !still.matches, seen = true, timer;
 function show(i) {
-  stage.classList.remove('first');
+  if (stage.classList.contains('first')) { stage.classList.remove('first'); stage.getBoundingClientRect(); } // settle the entrance first, or the first phone would vanish instead of sliding out
   phones.forEach((p, j) => p.classList.toggle('on', j === i));
   fade(fields, on = i);
   press(picks, i);
