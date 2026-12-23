@@ -3,88 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David Calvo Espases | Software Developer</title>
-<meta name="description" content="CV and projects of David Calvo Espases, software developer and Informatics Engineering student at UPC, Barcelona.">
+<title>David Calvo, software developer in Barcelona</title>
+<meta name="description" content="Projects and CV of David Calvo Espases, software developer finishing Informatics Engineering at UPC. Backend, web and mobile apps.">
+<link rel="canonical" href="https://dcalvoespases.github.io/">
+<meta name="theme-color" content="#ff6b1a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://dcalvoespases.github.io/">
+<meta property="og:title" content="David Calvo, software developer in Barcelona">
+<meta property="og:description" content="Backend, web and mobile apps. Projects and CV.">
+<meta property="og:image" content="https://dcalvoespases.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name David Calvo in large letters on orange, with a phone showing the ACB Basketball app">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6b1a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2315171a' d='M7 6h8c6 0 10 4 10 10s-4 10-10 10H7zm5 4.500v11h3c3.300 0 5-2 5-5.500s-1.700-5.500-5-5.500z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>David Calvo Espases</h1>
-    <p class="role">Software Developer | Informatics Engineering (UPC)</p>
-    <p class="intro">I am finishing my Bachelor's Degree in Informatics Engineering at UPC, in Barcelona. In my internship I am the sole developer of a production management system (MES): backend, web and Android app. I am looking for a developer job from February 2027, in Barcelona, remote or abroad.</p>
-    <ul class="links">
-      <li class="main"><a href="David_Calvo_CV.pdf">Open my CV (PDF)</a></li>
-      <li><a href="https://github.com/dcalvoespases">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/david-calvo-espases/">LinkedIn</a></li>
-      <li><a href="mailto:dcalvoespases@gmail.com">dcalvoespases@gmail.com</a></li>
-    </ul>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="chip home" href="#top" translate="no">David Calvo</a>
+  <nav class="chip" aria-label="Main"><a href="#projects">Projects</a><a href="#path">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <a class="chip cv" href="David_Calvo_CV.pdf">Open my CV</a>
+  <button class="chip menu-btn" type="button" aria-haspopup="dialog">Menu</button>
 </header>
+<dialog id="menu" aria-label="Menu"><button type="button">Close</button><a href="#projects">Projects</a><a href="#path">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="David_Calvo_CV.pdf">Open my CV</a></dialog>
 
-<main class="wrap">
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="projects">
-
-      <article class="project">
-        <div class="top"><h3>ACB Basketball</h3><span class="status dev">In development</span></div>
-        <p>Mobile app to follow the Spanish ACB basketball league: standings, calendar, live scores, player stats with shot zones, news and notifications.</p>
-        <p class="tech">Python, FastAPI, SQLite, React Native, Expo, TypeScript</p>
-        <p class="more"><a href="https://github.com/dcalvoespases/Basketball_APP">Code</a><a href="Basketball_APP/">About the app</a><a href="Basketball_APP/privacy.html">Privacy policy</a></p>
-      </article>
-
-      <article class="project">
-        <div class="top"><h3>Cologne</h3><span class="status dev">In development</span></div>
-        <p>Mobile app that identifies a cologne from a photo of the bottle, shows its notes and when to wear it, keeps your collection and suggests cheaper alternatives.</p>
-        <p class="tech">TypeScript, React Native, Expo, Node.js, Hono, SQLite, PaddleOCR, SigLIP, Docker</p>
-        <p class="more"><a href="https://github.com/dcalvoespases/Cologne-app">Code</a></p>
-      </article>
-
-      <article class="project">
-        <div class="top"><h3>EcoMap</h3><span class="status done">Completed</span></div>
-        <p>Recycling app: identifies waste from a photo and shows which bin to use, maps recycling points, and includes a second-hand marketplace with chat and rewards. University team project; I worked on the mobile app.</p>
-        <p class="tech">App: Flutter, Dart, Firebase. Backend: Node.js, Express, Prisma, PostgreSQL, Socket.IO</p>
-        <p class="more"><a href="https://github.com/dcalvoespases/PES-Final_Project-Frontend">App code</a></p>
-      </article>
-
-      <article class="project">
-        <div class="top"><h3>WASps</h3><span class="status done">Completed</span></div>
-        <p>Reddit-style web app with communities, posts, comments and votes. University project in a team of four; I worked on the frontend and on the comments.</p>
-        <p class="tech">Python, Django REST Framework, PostgreSQL, React, TypeScript, Vite</p>
-        <p class="more"><a href="https://github.com/dcalvoespases/ASW-Project-WASps">Code</a></p>
-      </article>
-
+<main id="main">
+<section class="hero on-grid" id="top" data-on="0">
+  <h1 translate="no" aria-label="David Calvo"><span data-x="-1"><b>David</b></span><span data-x="1"><b>Calvo</b></span></h1>
+  <div class="stage first" aria-hidden="true">
+    <div class="phone on"><img src="img/acb-game.webp" width="640" height="1385" alt=""></div>
+    <div class="phone" style="--sh:rgb(30 40 90 / .5)"><img src="img/cologne-winter.webp" width="640" height="1385" alt=""></div>
+    <div class="phone" style="--sh:rgb(70 45 0 / .55)"><img src="img/wasps-phone.webp" width="640" height="1385" alt=""></div>
+  </div>
+  <div class="hero-l">
+    <p>Software developer in Barcelona, finishing Informatics Engineering at UPC. Available from February&nbsp;2027.</p>
+    <a class="btn" href="David_Calvo_CV.pdf">Open my CV</a>
+  </div>
+  <div class="hero-r">
+    <p>Apps I have worked on</p>
+    <div class="pick" role="group" aria-label="App on the phone">
+      <button type="button" aria-pressed="true"><span>ACB Basketball</span></button>
+      <button type="button" aria-pressed="false"><span>Cologne</span></button>
+      <button type="button" aria-pressed="false"><span>WASps</span></button>
     </div>
-  </section>
+    <button class="pause" type="button" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M1 0h3v10H1zM6 0h3v10H6z"/></svg><span>Pause</span></button>
+  </div>
+</section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <div class="job"><div class="when">Aug 2026 – present</div><div><h3>Software Developer (internship and thesis)</h3><p class="where">Gráficas Condal, Terrassa</p><p>Sole developer of a custom MES, with Android and web apps. Backend in Python and FastAPI with PostgreSQL, interfaces in React, React Native and TypeScript, Docker environment and automated tests with Pytest.</p></div></div>
-    <div class="job"><div class="when">Jan 2026 – Jul 2026</div><div><h3>Web Development Support</h3><p class="where">Universitat Politècnica de Catalunya, remote</p><p>Maintenance and development of the EEBE school websites, 15 hours a week.</p></div></div>
-    <div class="job"><div class="when">Sep 2022 – present</div><div><h3>Basketball Coach</h3><p class="where">Club Joventut Les Corts, Barcelona</p><p>Running training sessions and games, and dealing with players and families.</p></div></div>
-    <div class="job"><div class="when">Summers 2023 – 2025</div><div><h3>Summer Camp Instructor</h3><p class="where">Club Joventut Les Corts, Barcelona</p><p>Sports and educational activities for groups aged 3 to 16.</p></div></div>
-  </section>
+<section class="about on-grid" aria-labelledby="say">
+  <h2 class="say" id="say"><span data-slide="-.5">I build apps</span> <span data-slide=".5">from the server</span> <span data-slide="-.5">to the screen</span> <span data-slide=".5">in your hand</span></h2>
+  <div class="who cols">
+    <figure><img src="img/portrait.webp" width="900" height="900" alt="Portrait of David Calvo, smiling, in a dark suit and tie" loading="lazy"></figure>
+    <div>
+      <p>At Gráficas Condal, where I am doing my internship and final thesis, I am the sole developer of a production management system (MES): backend, web and Android app.</p>
+      <p>It has let me take a real project from start to finish and explain my work to people without a technical background.</p>
+      <p>I also coach a junior basketball team, and I spent a semester studying in Linköping, Sweden.</p>
+    </div>
+  </div>
+</section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <div class="job"><div class="when">2020 – 2027</div><div><h3>Bachelor's Degree in Informatics Engineering</h3><p class="where">UPC, Barcelona</p><p>Specialisation in Software Engineering.</p></div></div>
-    <div class="job"><div class="when">Jan 2026 – Jun 2026</div><div><h3>Erasmus</h3><p class="where">Linköping University, Sweden</p><p>Advanced C++, concurrent programming, algorithms and quantum computing.</p></div></div>
-  </section>
+<div id="projects">
+<h2 class="sr">Projects</h2>
+<article class="project acb on-grid"><div class="cols">
+  <h3>ACB Basketball</h3>
+  <div class="info">
+    <p>Follow the Spanish basketball league from your phone: live scores, full box scores, player stats, news and notifications.</p>
+    <dl><dt>Status</dt><dd>In development</dd><dt>Built with</dt><dd>Python, FastAPI, SQLite, React Native, Expo, TypeScript</dd></dl>
+    <p class="links"><a class="link" href="https://github.com/dcalvoespases/Basketball_APP">Code on GitHub</a><a class="link" href="Basketball_APP/">About the app</a><a class="link" href="Basketball_APP/privacy.html">Privacy policy</a></p>
+  </div>
+  <div class="shot">
+    <div class="phone" data-y=".1"><img src="img/acb-team.webp" width="640" height="1385" loading="lazy" alt="Team screen with an 11 to 0 record drawn as a ring"></div>
+    <div class="phone" data-y=".16"><img src="img/acb-box.webp" width="640" height="1385" loading="lazy" alt="Box score with every player's minutes, points and rebounds"></div>
+    <div class="phone" data-y="-.05"><img src="img/acb-game.webp" width="640" height="1385" loading="lazy" alt="Finished game screen, 107 to 92, with team stats"></div>
+  </div>
+</div></article>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <dl>
-      <dt>Languages</dt><dd>C++, Python, SQL, TypeScript, JavaScript, C, R</dd>
-      <dt>Development</dt><dd>FastAPI, React, React Native, Docker, Git, Pytest</dd>
-      <dt>Data</dt><dd>PostgreSQL, Excel, Power BI</dd>
-      <dt>Project management</dt><dd>Jira, Taiga</dd>
-      <dt>AI tools</dt><dd>Claude Code (project instructions, skills and agents), Claude and Perplexity</dd>
-      <dt>Spoken languages</dt><dd>Catalan and Spanish (native), English (professional level)</dd>
-    </dl>
-  </section>
+<article class="project cologne on-grid" data-s="0"><div class="cols">
+  <h3>Cologne</h3>
+  <div class="info">
+    <p>Photograph a bottle and find out which cologne it is, what is in it and when to wear it. The app changes color with the season: pick one.</p>
+    <dl><dt>Status</dt><dd>In development</dd><dt>Built with</dt><dd>TypeScript, React Native, Expo, Node.js, Hono, SQLite, PaddleOCR, SigLIP, Docker</dd></dl>
+    <p class="links"><a class="link" href="https://github.com/dcalvoespases/Cologne-app">Code on GitHub</a></p>
+  </div>
+  <div class="shot"><div class="seasons" role="group" aria-label="Season">
+    <button type="button" style="--i:0" aria-pressed="true" aria-label="Winter"><span class="phone"><img src="img/cologne-winter.webp" width="640" height="1385" loading="lazy" alt=""></span></button>
+    <button type="button" style="--i:1" aria-pressed="false" aria-label="Spring"><span class="phone"><img src="img/cologne-spring.webp" width="640" height="1385" loading="lazy" alt=""></span></button>
+    <button type="button" style="--i:2" aria-pressed="false" aria-label="Summer"><span class="phone"><img src="img/cologne-summer.webp" width="640" height="1385" loading="lazy" alt=""></span></button>
+    <button type="button" style="--i:3" aria-pressed="false" aria-label="Autumn"><span class="phone"><img src="img/cologne-autumn.webp" width="640" height="1385" loading="lazy" alt=""></span></button>
+  </div>
+  <div class="things names" role="group" aria-label="Season"><button type="button" aria-pressed="true">Winter</button><button type="button" aria-pressed="false">Spring</button><button type="button" aria-pressed="false">Summer</button><button type="button" aria-pressed="false">Autumn</button></div></div>
+</div></article>
 
-  <footer><a href="https://github.com/dcalvoespases/dcalvoespases.github.io">Source code of this website</a></footer>
+<article class="project eco on-grid"><div class="cols">
+  <h3>EcoMap</h3>
+  <div class="info">
+    <p>Take a photo of your waste and the app tells you which bin it goes in. It also maps recycling points and has a second-hand market with chat and rewards.</p>
+    <dl><dt>Status</dt><dd>Completed</dd><dt>My part</dt><dd>The mobile app, in a university team project</dd><dt>Built with</dt><dd>Flutter, Dart and Firebase, on a Node.js and PostgreSQL backend</dd></dl>
+    <p class="links"><a class="link" href="https://github.com/dcalvoespases/PES-Final_Project-Frontend">Code on GitHub</a></p>
+  </div>
+  <div class="shot">
+    <svg class="bins" viewBox="30 20 840 600" role="img" aria-label="Four recycling containers: yellow, green, blue and brown">
+<path d="M30 600h840" stroke="#7fa56b" stroke-width="4"/><g fill="#a7cb93"><ellipse cx="455" cy="602" rx="400" ry="10"/></g>
+<g class="bin" transform="translate(60 0)" style="--x:150px"><path d="M14 318h152v60H14z" fill="#1b2015"/></g><g class="bin" transform="translate(260 0)" style="--x:350px"><path d="M14 318h152v60H14z" fill="#1b2015"/></g><g class="bin" transform="translate(460 0)" style="--x:550px"><path d="M14 318h152v60H14z" fill="#1b2015"/></g><g class="bin" transform="translate(660 0)" style="--x:750px"><path d="M14 318h152v60H14z" fill="#1b2015"/></g><g stroke="#15171a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M350 78V40h38M512 40h38v38M550 202v38h-38M388 240h-38v-38"/></g>
+<g class="item" data-i="0" style="--x:150px"><path d="M-34-56h68l8 14v88l-8 14h-68l-8-14v-88z" fill="#e5484d"/><path d="M14-56h20l8 14v88l-8 14H14z" fill="#b92c33"/><path d="M-34-56h14v116h-14l-8-14v-88z" fill="#ff7a7d"/><path d="M-34-56h68l-4-8h-60zM-34 60h68l-4 8h-60z" fill="#c9ced2"/><path d="M30-64l4 8H14l2-8zM34 60l-4 8H16l-2-8z" fill="#9aa1a7"/><ellipse cy="-64" rx="30" ry="5" fill="#e6eaec"/><path d="M-42 8c28-24 56 20 84-6v26c-28 24-56-18-84 6z" fill="#fff"/></g><g class="item" data-i="1" style="--x:350px"><path d="M-12-72h24v26c0 14 20 16 20 40v66a10 10 0 0 1-10 10h-44a10 10 0 0 1-10-10V-6c0-24 20-26 20-40z" fill="#3f9c66"/><path d="M6-72h6v26c0 14 20 16 20 40v66a10 10 0 0 1-10 10H8c10-30 8-60 4-84-4-16-6-40-6-58z" fill="#2b7a4c"/><path d="M-22 4c0-14 6-20 10-26v84c-6 0-10-4-10-10z" fill="#8fd3aa"/><rect x="-14" y="-80" width="28" height="12" rx="3" fill="#d8a03a"/><path d="M-32 10h64v32h-64z" fill="#f4efe0"/><path d="M-20 22h40M-20 31h24" stroke="#2b7a4c" stroke-width="4"/></g><g class="item" data-i="2" style="--x:550px"><path d="M-58-46l104-14 14 96L-44 52z" fill="#d9dcd6"/><path d="M-64-40l104-10 12 94-106 12z" fill="#f7f7f2"/><path d="M-50-24l80-8" stroke="#15171a" stroke-width="13"/><path d="M-46-2l34-3 4 34-34 4z" fill="#9db3dd"/><path d="M2-6l34-3M3 5l34-3M5 16l34-4M6 27l22-2" stroke="#7b8287" stroke-width="4"/><path d="M52 44l-20-14 18-4z" fill="#c4c9c3"/></g><g class="item" data-i="3" style="--x:750px"><path d="M-30-46c16 8 44 8 60 0 6 16-14 26-14 44s20 26 14 46c-16 10-44 10-60 0-6-20 14-28 14-46s-20-28-14-44z" fill="#fbefc9"/><path d="M-36-50c10-14 24-8 36-8s26-6 36 8c4 14-16 14-36 14s-40 0-36-14zM-34 42c10-8 22-4 34-4s24-4 34 4c6 16-14 22-34 22s-40-6-34-22z" fill="#d6393c"/><path d="M8-58c12 0 20-4 28 8 4 12-10 14-24 14 6-6 4-16-4-22zM10 38c10 0 16-2 24 4 6 14-8 20-22 22 6-8 6-18-2-26z" fill="#a82529"/><path d="M0-56c0-10 2-18 10-24" stroke="#5b3a1a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-6-4c0-7 4-11 6-13 3 3 6 7 6 13s-3 8-6 8-6-3-6-8z" fill="#5b3a1a"/><path d="M8-74c10-10 24-8 30-4-6 10-18 14-30 4z" fill="#4c9a3e"/></g><g class="bin" data-b="0" transform="translate(60 0)">
+<path d="M6 340h168l-11 236a12 12 0 0 1-12 11H29a12 12 0 0 1-12-11z" fill="#f3c316"/><path d="M138 340h36l-11 236a12 12 0 0 1-12 11h-24z" fill="#cf9f06"/><path d="M6 340h20l9 247h-6a12 12 0 0 1-12-11z" fill="#ffdc55"/>
+<path d="M2 330h176v20a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#cf9f06"/><path d="M2 330h176v7H2z" fill="#ffdc55"/>
+<path d="M44 392v168M136 392v168" stroke="#cf9f06" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(90 470)" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M-14-34h28l6 12v52a6 6 0 0 1-6 6h-28a6 6 0 0 1-6-6v-52zM-20-10h40M-20 14h40"/></g>
+<path d="M22 587h30v13H28zM128 587h30l-6 13h-24z" fill="#1b2015"/>
+<g class="lid"><path d="M4 330c0-34 16-48 40-48h92c24 0 40 14 40 48z" fill="#f3c316"/><path d="M136 282c24 0 40 14 40 48h-34c0-22-4-40-18-48z" fill="#cf9f06"/><path d="M44 282h70c-50 4-78 14-84 48H4c0-34 16-48 40-48z" fill="#ffdc55"/><rect x="62" y="302" width="58" height="11" rx="5.500" fill="#1b2015"/></g></g><g class="bin" data-b="1" transform="translate(260 0)">
+<path d="M6 340h168l-11 236a12 12 0 0 1-12 11H29a12 12 0 0 1-12-11z" fill="#2f8f57"/><path d="M138 340h36l-11 236a12 12 0 0 1-12 11h-24z" fill="#1f6d40"/><path d="M6 340h20l9 247h-6a12 12 0 0 1-12-11z" fill="#4bb077"/>
+<path d="M2 330h176v20a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#1f6d40"/><path d="M2 330h176v7H2z" fill="#4bb077"/>
+<path d="M44 392v168M136 392v168" stroke="#1f6d40" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(90 470)" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M-8-38h16v20c0 8 10 10 10 22v28a6 6 0 0 1-6 6h-24a6 6 0 0 1-6-6V4c0-12 10-14 10-22z"/></g>
+<path d="M22 587h30v13H28zM128 587h30l-6 13h-24z" fill="#1b2015"/>
+<g class="lid"><path d="M4 330c0-34 16-48 40-48h92c24 0 40 14 40 48z" fill="#2f8f57"/><path d="M136 282c24 0 40 14 40 48h-34c0-22-4-40-18-48z" fill="#1f6d40"/><path d="M44 282h70c-50 4-78 14-84 48H4c0-34 16-48 40-48z" fill="#4bb077"/><rect x="62" y="302" width="58" height="11" rx="5.500" fill="#1b2015"/></g></g><g class="bin" data-b="2" transform="translate(460 0)">
+<path d="M6 340h168l-11 236a12 12 0 0 1-12 11H29a12 12 0 0 1-12-11z" fill="#2f62c9"/><path d="M138 340h36l-11 236a12 12 0 0 1-12 11h-24z" fill="#1f479b"/><path d="M6 340h20l9 247h-6a12 12 0 0 1-12-11z" fill="#5b88e6"/>
+<path d="M2 330h176v20a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#1f479b"/><path d="M2 330h176v7H2z" fill="#5b88e6"/>
+<path d="M44 392v168M136 392v168" stroke="#1f479b" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(90 470)" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M-24-32h36l12 12v52h-48zM-12-8h24M-12 6h24M-12 20h14"/></g>
+<path d="M22 587h30v13H28zM128 587h30l-6 13h-24z" fill="#1b2015"/>
+<g class="lid"><path d="M4 330c0-34 16-48 40-48h92c24 0 40 14 40 48z" fill="#2f62c9"/><path d="M136 282c24 0 40 14 40 48h-34c0-22-4-40-18-48z" fill="#1f479b"/><path d="M44 282h70c-50 4-78 14-84 48H4c0-34 16-48 40-48z" fill="#5b88e6"/><rect x="62" y="302" width="58" height="11" rx="5.500" fill="#1b2015"/></g></g><g class="bin" data-b="3" transform="translate(660 0)">
+<path d="M6 340h168l-11 236a12 12 0 0 1-12 11H29a12 12 0 0 1-12-11z" fill="#93602f"/><path d="M138 340h36l-11 236a12 12 0 0 1-12 11h-24z" fill="#70461d"/><path d="M6 340h20l9 247h-6a12 12 0 0 1-12-11z" fill="#b38049"/>
+<path d="M2 330h176v20a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#70461d"/><path d="M2 330h176v7H2z" fill="#b38049"/>
+<path d="M44 392v168M136 392v168" stroke="#70461d" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(90 470)" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M22-30c-34 0-46 16-46 34 0 16 12 24 24 24 18 0 26-22 22-58zM-24 38c4-22 16-38 30-46"/></g>
+<path d="M22 587h30v13H28zM128 587h30l-6 13h-24z" fill="#1b2015"/>
+<g class="lid"><path d="M4 330c0-34 16-48 40-48h92c24 0 40 14 40 48z" fill="#93602f"/><path d="M136 282c24 0 40 14 40 48h-34c0-22-4-40-18-48z" fill="#70461d"/><path d="M44 282h70c-50 4-78 14-84 48H4c0-34 16-48 40-48z" fill="#b38049"/><rect x="62" y="302" width="58" height="11" rx="5.500" fill="#1b2015"/></g></g></svg>
+    <div><div class="things" role="group" aria-label="What are you throwing away?"><button type="button" aria-pressed="false">Drink can</button><button type="button" aria-pressed="false">Glass bottle</button><button type="button" aria-pressed="false">Newspaper</button><button type="button" aria-pressed="false">Apple core</button></div>
+    <p class="answer" role="status">Pick something to throw away</p></div>
+  </div>
+</div></article>
+
+<article class="project wasps on-grid"><div class="cols">
+  <h3>WASps</h3>
+  <div class="info">
+    <p>A place to share posts, in the style of Reddit: communities, votes and threaded comments.</p>
+    <dl><dt>Status</dt><dd>Completed</dd><dt>My part</dt><dd>The frontend and the comments, in a university team of four</dd><dt>Built with</dt><dd>Python, Django REST Framework, PostgreSQL, React, TypeScript</dd></dl>
+    <p class="links"><a class="link" href="https://github.com/dcalvoespases/ASW-Project-WASps">Code on GitHub</a></p>
+  </div>
+  <div class="shot">
+    <div class="win" data-y=".08"><img src="img/wasps-post.webp" width="1600" height="1000" loading="lazy" alt="A post with its comments"></div>
+    <div class="win" data-y="-.03"><img src="img/wasps-home.webp" width="1600" height="1000" loading="lazy" alt="WASps home page with the latest posts and their votes"></div>
+    <div class="phone" data-y="-.1"><img src="img/wasps-phone.webp" width="640" height="1385" loading="lazy" alt="The same page on a phone"></div>
+  </div>
+</div></article>
+</div>
+
+<section class="path on-grid" id="path">
+  <h2>Experience</h2>
+  <div class="years cols" aria-hidden="true"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
+  <div class="track">
+    <div class="row" style="--t:3;--w:3.6;--a:6.667;--b:7;--c:var(--orange)"><div class="t"><h3>Software developer, internship and thesis</h3><p>Gráficas Condal, Terrassa. August 2026 to present</p><p>Sole developer of their MES: Python, FastAPI, PostgreSQL, React, React Native, Docker and Pytest.</p></div><i class="span"></i></div>
+    <div class="row" style="--t:3;--w:3;--a:6;--b:6.583;--c:var(--blue)"><div class="t"><h3>Web development support</h3><p>UPC, remote. January to July 2026</p><p>Maintained and developed the EEBE school websites, 15 hours a week.</p></div><i class="span"></i></div>
+    <div class="row" style="--t:3;--w:3;--a:6;--b:6.5;--c:var(--yellow)"><div class="t"><h3>Erasmus</h3><p>Linköping University, Sweden. January to June 2026</p><p>Advanced C++, concurrent programming, algorithms and quantum computing.</p></div><i class="span"></i></div>
+    <div class="row in" style="--t:2.667;--w:4.3;--a:2.667;--b:7;--c:var(--green)"><i class="span"></i><div class="t"><h3>Basketball coach</h3><p>Club Joventut Les Corts, Barcelona. September 2022 to present</p><p>Training sessions and games, and dealing with players and families.</p></div></div>
+    <div class="row" style="--t:0;--w:3.3;--c:#fff"><div class="t"><h3>Summer camp instructor</h3><p>Club Joventut Les Corts. Summers of 2023, 2024 and 2025</p><p>Sports and activities for groups aged 3 to 16.</p></div><i class="span" style="--a:3.45;--b:3.6"></i><i class="span" style="--a:4.45;--b:4.6;--n:1"></i><i class="span" style="--a:5.45;--b:5.6;--n:2"></i></div>
+    <div class="row in" style="--t:.667;--w:5;--a:.667;--b:7.083;--c:#cfd4d6"><i class="span"></i><div class="t"><h3>Bachelor's Degree in Informatics Engineering</h3><p>UPC, Barcelona. 2020 to 2027</p><p>Specialisation in Software Engineering.</p></div></div>
+    <p class="next">Available from February 2027</p>
+  </div>
+</section>
+
+<section class="skills on-grid" id="skills">
+  <h2>Skills</h2>
+  <dl>
+    <div class="cols"><dt>Languages</dt><dd>C++, Python, SQL, TypeScript, JavaScript, C, R</dd></div>
+    <div class="cols"><dt>Development</dt><dd>FastAPI, React, React&nbsp;Native, Docker, Git, Pytest</dd></div>
+    <div class="cols"><dt>Data</dt><dd>PostgreSQL, Excel, Power&nbsp;BI</dd></div>
+    <div class="cols"><dt>Project management</dt><dd>Jira, Taiga</dd></div>
+    <div class="cols"><dt>AI, every day</dt><dd>Claude&nbsp;Code, with project instructions, skills and agents; Claude and Perplexity</dd></div>
+    <div class="cols"><dt>I speak</dt><dd>Catalan, Spanish and professional English</dd></div>
+  </dl>
+</section>
 </main>
+
+<footer class="end on-grid" id="contact">
+  <h2>I am looking for a developer job from February 2027, in Barcelona, remote or abroad</h2>
+  <a class="mail" href="mailto:dcalvoespases@gmail.com">dcalvoespases@gmail.com</a>
+  <nav aria-label="Contact"><a class="btn" href="David_Calvo_CV.pdf">Open my CV</a><a class="link" href="https://www.linkedin.com/in/david-calvo-espases/">LinkedIn</a><a class="link" href="https://github.com/dcalvoespases">GitHub</a><a class="link src" href="https://github.com/dcalvoespases/dcalvoespases.github.io">Code of this website</a></nav>
+</footer>
+<script src="main.js" defer></script>
 </body>
 </html>
