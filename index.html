@@ -3,21 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dcalvoespases</title>
-<style>
-  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b0b0b; color: #f3f3f0; }
-  main { max-width: 36rem; margin: 0 auto; padding: 3rem 1.25rem; }
-  a { color: #F26B1D; }
-  @media (prefers-color-scheme: light) { body { background: #f6f6f4; color: #141414; } }
-</style>
+<title>David Calvo Espases | Software Developer</title>
+<meta name="description" content="CV and projects of David Calvo Espases, software developer and Informatics Engineering student at UPC, Barcelona.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>dcalvoespases</h1>
-  <p>Personal projects.</p>
-  <ul>
-    <li><a href="Basketball_APP/">ACB Basketball</a>, an app to follow the Spanish ACB basketball league (<a href="Basketball_APP/privacy.html">privacy policy</a>)</li>
-  </ul>
+<header>
+  <div class="wrap">
+    <h1>David Calvo Espases</h1>
+    <p class="role">Software Developer | Informatics Engineering (UPC)</p>
+    <p class="intro">I am finishing my Bachelor's Degree in Informatics Engineering at UPC, in Barcelona. In my internship I am the sole developer of a production management system (MES): backend, web and Android app. I am looking for a developer job from February 2027, in Barcelona, remote or abroad.</p>
+    <ul class="links">
+      <li class="main"><a href="David_Calvo_CV.pdf">Open my CV (PDF)</a></li>
+      <li><a href="https://github.com/dcalvoespases">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/david-calvo-espases/">LinkedIn</a></li>
+      <li><a href="mailto:dcalvoespases@gmail.com">dcalvoespases@gmail.com</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <article class="project">
+        <div class="top"><h3>ACB Basketball</h3><span class="status dev">In development</span></div>
+        <p>Mobile app to follow the Spanish ACB basketball league: standings, calendar, live scores, player stats with shot zones, news and notifications.</p>
+        <p class="tech">Python, FastAPI, SQLite, React Native, Expo, TypeScript</p>
+        <p class="more"><a href="https://github.com/dcalvoespases/Basketball_APP">Code</a><a href="Basketball_APP/">About the app</a><a href="Basketball_APP/privacy.html">Privacy policy</a></p>
+      </article>
+
+      <article class="project">
+        <div class="top"><h3>Cologne</h3><span class="status dev">In development</span></div>
+        <p>Mobile app that identifies a cologne from a photo of the bottle, shows its notes and when to wear it, keeps your collection and suggests cheaper alternatives.</p>
+        <p class="tech">TypeScript, React Native, Expo, Node.js, Hono, SQLite, PaddleOCR, SigLIP, Docker</p>
+        <p class="more"><a href="https://github.com/dcalvoespases/Cologne-app">Code</a></p>
+      </article>
+
+      <article class="project">
+        <div class="top"><h3>EcoMap</h3><span class="status done">Completed</span></div>
+        <p>Recycling app: identifies waste from a photo and shows which bin to use, maps recycling points, and includes a second-hand marketplace with chat and rewards. University team project; I worked on the mobile app.</p>
+        <p class="tech">App: Flutter, Dart, Firebase. Backend: Node.js, Express, Prisma, PostgreSQL, Socket.IO</p>
+        <p class="more"><a href="https://github.com/dcalvoespases/PES-Final_Project-Frontend">App code</a></p>
+      </article>
+
+      <article class="project">
+        <div class="top"><h3>WASps</h3><span class="status done">Completed</span></div>
+        <p>Reddit-style web app with communities, posts, comments and votes. University project in a team of four; I worked on the frontend and on the comments.</p>
+        <p class="tech">Python, Django REST Framework, PostgreSQL, React, TypeScript, Vite</p>
+        <p class="more"><a href="https://github.com/dcalvoespases/ASW-Project-WASps">Code</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job"><div class="when">Aug 2026 – present</div><div><h3>Software Developer (internship and thesis)</h3><p class="where">Gráficas Condal, Terrassa</p><p>Sole developer of a custom MES, with Android and web apps. Backend in Python and FastAPI with PostgreSQL, interfaces in React, React Native and TypeScript, Docker environment and automated tests with Pytest.</p></div></div>
+    <div class="job"><div class="when">Jan 2026 – Jul 2026</div><div><h3>Web Development Support</h3><p class="where">Universitat Politècnica de Catalunya, remote</p><p>Maintenance and development of the EEBE school websites, 15 hours a week.</p></div></div>
+    <div class="job"><div class="when">Sep 2022 – present</div><div><h3>Basketball Coach</h3><p class="where">Club Joventut Les Corts, Barcelona</p><p>Running training sessions and games, and dealing with players and families.</p></div></div>
+    <div class="job"><div class="when">Summers 2023 – 2025</div><div><h3>Summer Camp Instructor</h3><p class="where">Club Joventut Les Corts, Barcelona</p><p>Sports and educational activities for groups aged 3 to 16.</p></div></div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="job"><div class="when">2020 – 2027</div><div><h3>Bachelor's Degree in Informatics Engineering</h3><p class="where">UPC, Barcelona</p><p>Specialisation in Software Engineering.</p></div></div>
+    <div class="job"><div class="when">Jan 2026 – Jun 2026</div><div><h3>Erasmus</h3><p class="where">Linköping University, Sweden</p><p>Advanced C++, concurrent programming, algorithms and quantum computing.</p></div></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Languages</dt><dd>C++, Python, SQL, TypeScript, JavaScript, C, R</dd>
+      <dt>Development</dt><dd>FastAPI, React, React Native, Docker, Git, Pytest</dd>
+      <dt>Data</dt><dd>PostgreSQL, Excel, Power BI</dd>
+      <dt>Project management</dt><dd>Jira, Taiga</dd>
+      <dt>AI tools</dt><dd>Claude Code (project instructions, skills and agents), Claude and Perplexity</dd>
+      <dt>Spoken languages</dt><dd>Catalan and Spanish (native), English (professional level)</dd>
+    </dl>
+  </section>
+
+  <footer><a href="https://github.com/dcalvoespases/dcalvoespases.github.io">Source code of this website</a></footer>
 </main>
 </body>
 </html>
