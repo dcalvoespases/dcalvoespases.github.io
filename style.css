@@ -119,16 +119,21 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
 .seasons .phone { display: block; }
 
 .eco { --field: var(--green); }
-.eco .shot { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-@media (min-width: 62rem) { .project h3 { grid-row: 1; } .info, .shot { grid-row: 2; } .eco h3 { grid-column: 1 / span 3; } .eco .shot { grid-row: 1 / span 2; } }
-.eco svg.bins { width: 100%; height: 100%; min-height: 0; overflow: visible; }
+/* phones first, the bins below: the panel is taller than the screen and scrolls to its end before the next one covers it */
+.eco .shot { display: flex; justify-content: flex-end; align-items: flex-start; gap: 5%; }
+.eco .phone { flex: none; width: min(46%, 35svh); } .eco .phone:nth-child(2) { margin-top: 2.5rem; }
+.cam img { opacity: 0; transition: opacity .35s; } .cam img.on { opacity: 1; }
+.sorter { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.pickup { grid-column: 1 / span 3; align-self: end; padding-right: 2rem; } .pickup > p:first-child { font-size: clamp(1.5rem, 2.3vw, 2.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -.015em; }
+@media (min-width: 62rem) { .project h3 { grid-row: 1; } .info, .shot { grid-row: 2; } .eco h3, .wasps h3 { grid-column: 1 / span 3; } .eco .shot, .wasps .shot { grid-row: 1 / span 2; } .sorter { grid-row: 3; } }
+.eco svg.bins { grid-column: 4 / -1; width: 100%; height: clamp(20rem, 60svh, 38rem); overflow: visible; }
 .lid { transition: transform .55s var(--out); transform-box: fill-box; transform-origin: 4% 90%; }
 .bin.open .lid { transform: rotate(-24deg) translateY(-6px); }
 .item { opacity: 0; transform: translate(450px, 140px) scale(.86); transition: opacity .2s; }
 .item.back { transition: none; opacity: 0; transform: translate(450px, 140px) scale(.7); }
 .item.scan { opacity: 1; transform: translate(450px, 140px); transition: transform .5s var(--out), opacity .3s; }
 .item.drop { opacity: 1; transform: translate(var(--x), 420px) scale(.72); transition: transform .8s cubic-bezier(.5, 0, .75, .4); }
-.things { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: 1rem; }
+.things { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1rem; }
 /* season names, small screens only */
 .names { display: none; }
 .things button { min-height: 3.25rem; background: var(--ink); color: #fff; font-weight: 550; transition: transform .25s var(--out), background-color .25s, color .25s; }
@@ -140,11 +145,14 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
 .win { will-change: transform; position: absolute; background: #0b0c0e; border-radius: .7rem; padding: 1.5rem .4rem .4rem; box-shadow: 0 2.2rem 4rem -1.2rem var(--sh); }
 .win::before { content: ""; position: absolute; left: .8rem; top: .55rem; width: .5rem; height: .5rem; border-radius: 50%; background: #565b62; box-shadow: .85rem 0 #565b62, 1.7rem 0 #565b62; }
 .win img { border-radius: .35rem; width: 100%; }
-.wasps .win:nth-child(1) { width: 74%; right: 0; top: -21%; } .wasps .win:nth-child(2) { width: 74%; left: 4%; top: 24%; }
-.wasps .phone { position: absolute; width: min(22%, 27svh); right: 0; bottom: -4%; }
+/* two windows, one above the other, and a phone as tall as both: nothing covers anything */
+.wasps .shot { container-type: size; display: grid; grid-template-columns: auto auto; gap: var(--g); justify-content: end; align-content: end; --g: 1.5rem; --t: min(100cqh, 73cqw); }
+.wasps .win { position: relative; height: calc((var(--t) - var(--g)) / 2); } .wasps .win img { width: auto; height: 100%; }
+.wasps .phone { grid-column: 2; grid-row: 1 / span 2; height: var(--t); }
 
 @media (min-width: 62rem) and (min-height: 43rem) {
   .project { position: sticky; top: 0; height: 100svh; max-height: none; }
+  .eco { height: 168svh; top: -68svh; } .eco .cols { grid-template-rows: auto minmax(0, 1fr) auto; row-gap: 5svh; }
 }
 
 /* years */
@@ -215,8 +223,8 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
   .cologne .shot > .seasons { position: relative; height: 98vw; } .seasons button { width: 43%; left: calc(var(--i) * 19%); top: 8%; }
   .seasons { isolation: isolate; } .seasons button { z-index: var(--z); } /* the chosen season in front, the rest further back the further away they are */
   .seasons button[aria-pressed=true] { transform: translateY(-4%); } .seasons button { transform: translateY(9%); }
-  .names { display: grid; margin-top: 1.5rem; } .eco .shot { display: block; } .eco svg.bins { height: auto; } .things { grid-template-columns: 1fr 1fr; }
-  .wasps .shot { height: 92vw; } .wasps .win { width: 100% !important; } .wasps .win:nth-child(1) { top: 0; right: -12%; } .wasps .win:nth-child(2) { top: 25%; left: -6%; } .wasps .phone { width: 34%; right: 0; bottom: 0; }
+  .names { display: grid; margin-top: 1.5rem; } .eco .shot { justify-content: space-between; gap: 0; } .eco .phone { width: 47.5%; } .sorter { order: 4; display: block; margin-top: 1.5rem; } .pickup { padding: 0; } .eco svg.bins { height: auto; margin-top: 1rem; }
+  .wasps .shot { container-type: normal; grid-template-columns: 1fr; gap: 1rem; justify-items: center; } .wasps .win { height: auto; } .wasps .win img { width: 100%; height: auto; } .wasps .phone { grid-column: 1; grid-row: auto; height: auto; width: min(62%, 17rem); }
   .years { display: flex; justify-content: space-between; } .years span { padding: 0; } .years span:not(:first-child):not(:last-child) { display: none; }
   .row::after { content: ""; position: absolute; z-index: -1; inset: auto 0 1.4rem; height: .6rem; background: var(--line-ink); } .next { position: static !important; width: auto; margin-top: 1rem; padding: .4rem 0 .4rem .9rem; }
   .row, .row.in { min-height: 0; padding-bottom: 2.6rem; }
@@ -226,7 +234,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
   .skills dt, .skills dd { grid-column: 1 / -1; } .skills dt { padding: 0 0 .2rem; }
   .end nav .src { margin-left: 0; }
 }
-@media (min-width: 40rem) and (max-width: 61.99rem) { .cologne .shot > .seasons { height: 70vw; } .seasons button { width: 30%; left: calc(var(--i) * 23%); } .wasps .shot { height: 74vw; } }
+@media (min-width: 40rem) and (max-width: 61.99rem) { .cologne .shot > .seasons { height: 70vw; } .seasons button { width: 30%; left: calc(var(--i) * 23%); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }

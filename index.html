@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6b1a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2315171a' d='M7 6h8c6 0 10 4 10 10s-4 10-10 10H7zm5 4.500v11h3c3.300 0 5-2 5-5.500s-1.700-5.500-5-5.500z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -108,6 +108,13 @@
     <p class="links"><a class="link" href="https://github.com/dcalvoespases/PES-Final_Project-Frontend">Code on GitHub</a></p>
   </div>
   <div class="shot">
+    <div class="phone" data-y="-.03"><img src="img/eco-map.webp" width="640" height="1385" loading="lazy" alt="Map with recycling points in green and the details of the selected one"></div>
+    <div class="phone cam" data-y=".07"><img class="on" src="img/eco-scan-0.webp" width="640" height="1385" loading="lazy" alt="EcoScanner, with the camera pointing at a piece of waste on a table"><img src="img/eco-scan-1.webp" width="640" height="1385" loading="lazy" alt=""><img src="img/eco-scan-2.webp" width="640" height="1385" loading="lazy" alt=""><img src="img/eco-scan-3.webp" width="640" height="1385" loading="lazy" alt=""></div>
+  </div>
+  <div class="sorter">
+    <div class="pickup"><p id="throw">What are you throwing away?</p>
+    <div class="things" role="group" aria-labelledby="throw"><button type="button" aria-pressed="false">Drink can</button><button type="button" aria-pressed="false">Glass bottle</button><button type="button" aria-pressed="false">Newspaper</button><button type="button" aria-pressed="false">Apple core</button></div>
+    <p class="answer" role="status">Pick something</p></div>
     <svg class="bins" viewBox="30 20 840 600" role="img" aria-label="Four recycling containers: yellow, green, blue and brown">
 <path d="M30 600h840" stroke="#7fa56b" stroke-width="4"/><g fill="#a7cb93"><ellipse cx="455" cy="602" rx="400" ry="10"/></g>
 <g class="bin" transform="translate(60 0)" style="--x:150px"><path d="M14 318h152v60H14z" fill="#1b2015"/></g><g class="bin" transform="translate(260 0)" style="--x:350px"><path d="M14 318h152v60H14z" fill="#1b2015"/></g><g class="bin" transform="translate(460 0)" style="--x:550px"><path d="M14 318h152v60H14z" fill="#1b2015"/></g><g class="bin" transform="translate(660 0)" style="--x:750px"><path d="M14 318h152v60H14z" fill="#1b2015"/></g><g stroke="#15171a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M350 78V40h38M512 40h38v38M550 202v38h-38M388 240h-38v-38"/></g>
@@ -136,8 +143,6 @@
 <g transform="translate(90 470)" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M22-30c-34 0-46 16-46 34 0 16 12 24 24 24 18 0 26-22 22-58zM-24 38c4-22 16-38 30-46"/></g>
 <path d="M22 587h30v13H28zM128 587h30l-6 13h-24z" fill="#1b2015"/>
 <g class="lid"><path d="M4 330c0-34 16-48 40-48h92c24 0 40 14 40 48z" fill="#93602f"/><path d="M136 282c24 0 40 14 40 48h-34c0-22-4-40-18-48z" fill="#70461d"/><path d="M44 282h70c-50 4-78 14-84 48H4c0-34 16-48 40-48z" fill="#b38049"/><rect x="62" y="302" width="58" height="11" rx="5.500" fill="#1b2015"/></g></g></svg>
-    <div><div class="things" role="group" aria-label="What are you throwing away?"><button type="button" aria-pressed="false">Drink can</button><button type="button" aria-pressed="false">Glass bottle</button><button type="button" aria-pressed="false">Newspaper</button><button type="button" aria-pressed="false">Apple core</button></div>
-    <p class="answer" role="status">Pick something to throw away</p></div>
   </div>
 </div></article>
 
@@ -149,9 +154,9 @@
     <p class="links"><a class="link" href="https://github.com/dcalvoespases/ASW-Project-WASps">Code on GitHub</a></p>
   </div>
   <div class="shot">
-    <div class="win" data-y=".08"><img src="img/wasps-communities.webp" width="1600" height="1000" loading="lazy" alt="List of communities with their subscribers"></div>
-    <div class="win" data-y="-.03"><img src="img/wasps-home.webp" width="1600" height="1000" loading="lazy" alt="WASps home page with the latest posts and their votes"></div>
-    <div class="phone" data-y="-.1"><img src="img/wasps-post.webp" width="640" height="1385" loading="lazy" alt="A single post with its comments, on a phone"></div>
+    <div class="win"><img src="img/wasps-home.webp" width="1400" height="875" loading="lazy" alt="WASps home page with the latest posts and their votes"></div>
+    <div class="win"><img src="img/wasps-communities.webp" width="1400" height="875" loading="lazy" alt="List of communities with their subscribers"></div>
+    <div class="phone" data-y=".07"><img src="img/wasps-post.webp" width="640" height="1385" loading="lazy" alt="A single post with its comments, on a phone"></div>
   </div>
 </div></article>
 </div>
@@ -195,6 +200,6 @@
   </form>
   <nav aria-label="Links"><a class="link" href="David_Calvo_CV.pdf" target="_blank" rel="noopener">Open my CV</a><a class="link" href="https://www.linkedin.com/in/david-calvo-espases/">LinkedIn</a><a class="link" href="https://github.com/dcalvoespases">GitHub</a><a class="link src" href="https://github.com/dcalvoespases/dcalvoespases.github.io">Code of this website</a></nav>
 </footer>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>

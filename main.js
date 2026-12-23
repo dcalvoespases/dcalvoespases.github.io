@@ -36,12 +36,12 @@ const season = (i) => { seasons.forEach((b, j) => b.style.setProperty('--z', 4 -
 [seasons, names4].forEach((set) => set.forEach((b, i) => b.onclick = () => season(i)));
 
 // EcoMap: scan the item, then drop it in its bin
-const bins = $$('.bin[data-b]'), items = $$('.item'), things = $$('.eco .things button'), answer = $('.answer');
+const bins = $$('.bin[data-b]'), items = $$('.item'), things = $$('.things button'), cams = $$('.cam img'), answer = $('.answer');
 const where = ['Yellow bin: cans, cartons and plastic', 'Green bin: glass', 'Blue bin: paper and cardboard', 'Brown bin: food waste'];
 let t1, t2;
 function sort(i) {
   clearTimeout(t1); clearTimeout(t2);
-  press(things, i);
+  press(things, i); fade(cams, i); // the camera sees the same item
   bins.forEach((b) => b.classList.remove('open'));
   items.forEach((it) => { it.className.baseVal = 'item back'; });
   items[i].getBoundingClientRect(); // start from the middle, not from the last bin
@@ -53,7 +53,7 @@ function sort(i) {
 things.forEach((b, i) => b.onclick = () => sort(i));
 items[0].classList.add('scan');
 const eco = new IntersectionObserver(([e]) => { if (e.isIntersecting) { eco.disconnect(); if (answer.textContent.startsWith('Pick')) sort(0); } }, { threshold: .6 });
-eco.observe($('.eco .shot'));
+eco.observe($('.sorter .bins'));
 
 // timeline bars draw themselves
 const rows = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); rows.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -116,13 +116,18 @@ const form = $('.write'), note = $('.send p'), send = $('.send .btn');
 form.onsubmit = async (e) => {
   e.preventDefault();
   send.disabled = true; send.textContent = 'Sending…'; note.textContent = '';
+  const stop = new AbortController(), wait = setTimeout(() => stop.abort(), 12000); // never leave the button waiting for ever
   try {
-    const r = await fetch(form.action.replace('.co/', '.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const r = await fetch(form.action.replace('.co/', '.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: stop.signal });
     const out = await r.json();
     if (!r.ok || String(out.success) !== 'true') throw new Error(out.message);
     form.reset(); note.textContent = 'Message sent. I will reply to your email.';
   } catch {
-    note.textContent = 'The message could not be sent. Please write to dcalvoespases@gmail.com';
+    const mail = document.createElement('a');
+    mail.className = 'link'; mail.textContent = 'Send it from your email';
+    mail.href = `mailto:dcalvoespases@gmail.com?subject=Website%20Message&body=${encodeURIComponent(form.message.value)}`;
+    note.replaceChildren('The message could not be sent from here. ', mail);
   }
+  clearTimeout(wait);
   send.disabled = false; send.textContent = 'Contact';
 };
