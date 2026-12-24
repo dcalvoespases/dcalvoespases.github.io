@@ -59,7 +59,7 @@ eco.observe($('.sorter .bins'));
 const rows = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); rows.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 $$('.row').forEach((r) => rows.observe(r));
 
-// scroll: header, letters that part, lines that slide into place, layers at different speeds.
+// scroll: header, letters that part, the widget that slides in, layers at different speeds.
 // Positions are measured once; while scrolling only transforms change, and they ease towards their target.
 const bar = $('.bar'), wide = matchMedia('(min-width: 62rem)');
 const movers = [];
@@ -68,7 +68,8 @@ let H = innerHeight, W = innerWidth, heroH = 0;
 const clamp = (n) => Math.max(0, Math.min(1, n));
 $$('.hero h1 span').forEach((el) => add(el, (y) => [wide.matches && y < heroH ? el.dataset.x * y * .12 : null, 0]));
 add(stage, (y) => [0, wide.matches && y < heroH ? y * -.1 : null]);
-$$('[data-slide]').forEach((el) => add(el, function (y) { const top = this.top - y; if (top < -H * .5 || top > H * 1.5) return null; const p = clamp((top - H * .45) / (H * .55)); return [el.dataset.slide * p * p * W * .5, 0]; }));
+// the widget comes in from the right and stops beside the title
+add($('.widget'), function (y) { const p = clamp((this.top - y - H * .2) / (H * .7)); return [p * p * W * (wide.matches ? .45 : 1.05), 0]; });
 $$('[data-y]').forEach((el) => add(el, function (y) { const top = this.top - y; if (top < -H || top > H * 1.2) return null; return [0, el.dataset.y * Math.max(0, top - H * .22) * 1.6]; }));
 function measure() {
   H = innerHeight; W = innerWidth; heroH = hero.offsetHeight;
@@ -111,25 +112,24 @@ addEventListener('load', () => {
   });
 });
 
-// contact form: sent by FormSubmit to my inbox
-const form = $('.write'), note = $('.send p'), send = $('.send .btn');
-// the message grows as it is written, also where field-sizing is not there yet
-const grow = () => { const t = form.message; if (CSS.supports('field-sizing', 'content')) return; t.style.height = 'auto'; t.style.height = `${t.scrollHeight}px`; };
-form.message.oninput = grow; form.addEventListener('reset', () => setTimeout(grow));
+// contact form: Web3Forms sends it to my inbox. The access key is public by design: it can only write to my address
+const KEY = '';
+const form = $('.write'), note = $('.send p'), send = $('.send button');
+const link = (text, href) => Object.assign(document.createElement('a'), { textContent: text, href, target: '_blank', rel: 'noopener' });
 form.onsubmit = async (e) => {
   e.preventDefault();
   send.disabled = true; send.textContent = 'Sending…'; note.textContent = '';
-  const stop = new AbortController(), wait = setTimeout(() => stop.abort(), 12000); // never leave the button waiting for ever
+  const stop = new AbortController(), wait = setTimeout(() => stop.abort(), 15000); // never leave the button waiting for ever
   try {
-    const r = await fetch(form.action.replace('.co/', '.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: stop.signal });
+    if (!KEY) throw new Error('no key yet');
+    const data = new FormData(form); data.append('access_key', KEY); data.append('from_name', 'dcalvoespases.github.io');
+    const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
     const out = await r.json();
-    if (!r.ok || String(out.success) !== 'true') throw new Error(out.message);
+    if (!r.ok || !out.success) throw new Error(out.message);
     form.reset(); note.textContent = 'Message sent. I will reply to your email.';
   } catch {
-    const mail = document.createElement('a');
-    mail.className = 'link'; mail.textContent = 'Send it from your email';
-    mail.href = `mailto:dcalvoespases@gmail.com?subject=Website%20Message&body=${encodeURIComponent(form.message.value)}`;
-    note.replaceChildren('The message could not be sent from here. ', mail);
+    const text = encodeURIComponent(form.message.value);
+    note.replaceChildren('It could not be sent from here. Send it with ', link('Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=dcalvoespases@gmail.com&su=Website%20Message&body=${text}`), ' or ', link('your email app', `mailto:dcalvoespases@gmail.com?subject=Website%20Message&body=${text}`));
   }
   clearTimeout(wait);
   send.disabled = false; send.textContent = 'Contact';

@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6b1a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2315171a' d='M7 6h8c6 0 10 4 10 10s-4 10-10 10H7zm5 4.500v11h3c3.300 0 5-2 5-5.500s-1.700-5.500-5-5.500z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <dialog id="menu" aria-label="Menu"><button type="button">Close</button><a href="#projects">Projects</a><a href="#path">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="David_Calvo_CV.pdf" target="_blank" rel="noopener">Open my CV</a></dialog>
 
 <main id="main">
-<section class="hero on-grid" id="top">
+<section class="hero" id="top">
   <div class="fields" aria-hidden="true"><i class="on" style="--f:var(--orange)"></i><i style="--f:var(--blue)"></i><i style="--f:var(--yellow)"></i></div>
   <h1 translate="no" aria-label="David Calvo"><span data-x="-1"><b>David</b></span><span data-x="1"><b>Calvo</b></span></h1>
   <div class="stage first" aria-hidden="true">
@@ -55,8 +55,7 @@
   </div>
 </section>
 
-<section class="about on-grid" aria-labelledby="say">
-  <h2 class="say" id="say"><span data-slide="-.5">I build web</span> <span data-slide=".5">and mobile apps</span> <span data-slide="-.5">from start</span> <span data-slide=".5">to finish</span></h2>
+<section class="about" aria-label="About me">
   <div class="who cols">
     <figure><img src="img/portrait.webp" width="900" height="900" alt="Portrait of David Calvo, smiling, in a dark suit and tie" loading="lazy"></figure>
     <div>
@@ -69,10 +68,10 @@
 
 <div id="projects">
 <h2 class="sr">Projects</h2>
-<article class="project acb on-grid"><div class="cols">
+<article class="project acb"><div class="cols">
   <h3>ACB Basketball</h3>
+  <img class="widget" src="img/acb-widget.webp" width="960" height="276" loading="lazy" alt="Home screen widget with the next game: Barça against Real Madrid, 27 December at 21:00">
   <div class="info">
-    <img class="widget" src="img/acb-widget.webp" width="960" height="276" loading="lazy" alt="Home screen widget with the next game: Barça against Real Madrid, 27 December at 21:00">
     <p>Follow the Spanish basketball league from your phone: live scores, full box scores, player stats, news, notifications and a home screen widget with the next game.</p>
     <dl><dt>Status</dt><dd>In development</dd><dt>Built with</dt><dd>Python, FastAPI, SQLite, React Native, Expo, TypeScript</dd></dl>
     <p class="links"><a class="link" href="https://github.com/dcalvoespases/Basketball_APP">Code on GitHub</a><a class="link" href="Basketball_APP/">About the app</a><a class="link" href="Basketball_APP/privacy.html">Privacy policy</a></p>
@@ -84,7 +83,7 @@
   </div>
 </div></article>
 
-<article class="project cologne on-grid"><div class="fields" aria-hidden="true"><i class="on" style="--f:#1f3a70"></i><i style="--f:#36622f"></i><i style="--f:#1b638f"></i><i style="--f:#964413"></i></div><div class="cols">
+<article class="project cologne"><div class="fields" aria-hidden="true"><i class="on" style="--f:#1f3a70"></i><i style="--f:#36622f"></i><i style="--f:#1b638f"></i><i style="--f:#964413"></i></div><div class="cols">
   <h3>Cologne</h3>
   <div class="info">
     <p>Photograph a bottle and find out which cologne it is, what is in it and when to wear it. The app changes color with the season: pick one.</p>
@@ -100,7 +99,7 @@
   <div class="things names" role="group" aria-label="Season"><button type="button" aria-pressed="true">Winter</button><button type="button" aria-pressed="false">Spring</button><button type="button" aria-pressed="false">Summer</button><button type="button" aria-pressed="false">Autumn</button></div></div>
 </div></article>
 
-<article class="project eco on-grid"><div class="cols">
+<article class="project eco"><div class="cols">
   <h3>EcoMap</h3>
   <div class="info">
     <p>Take a photo of your waste and the app tells you which bin it goes in. It also maps recycling points and has a second-hand market with chat and rewards.</p>
@@ -146,7 +145,7 @@
   </div>
 </div></article>
 
-<article class="project wasps on-grid"><div class="cols">
+<article class="project wasps"><div class="cols">
   <h3>WASps</h3>
   <div class="info">
     <p>A place to share posts, in the style of Reddit: communities, votes and threaded comments.</p>
@@ -161,7 +160,7 @@
 </div></article>
 </div>
 
-<section class="path on-grid" id="path">
+<section class="path" id="path">
   <h2>Experience</h2>
   <div class="years cols" aria-hidden="true"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
   <div class="track">
@@ -175,7 +174,7 @@
   </div>
 </section>
 
-<section class="skills on-grid" id="skills">
+<section class="skills" id="skills">
   <h2>Skills</h2>
   <dl>
     <div class="cols"><dt>Languages</dt><dd>C++, Python, SQL, TypeScript, JavaScript, C, R</dd></div>
@@ -188,18 +187,24 @@
 </section>
 </main>
 
-<footer class="end on-grid" id="contact">
-  <h2>I am looking for a developer job from February 2027, in Barcelona, remote or abroad</h2>
-  <a class="mail" href="mailto:dcalvoespases@gmail.com">dcalvoespases@gmail.com</a>
-  <form class="write cols" action="https://formsubmit.co/dcalvoespases@gmail.com" method="post">
-    <input type="hidden" name="_subject" value="Website Message"><input type="hidden" name="_template" value="box">
-    <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label><span>Your email</span><input type="email" name="email" autocomplete="email" placeholder="name@company.com" required></label>
-    <label><span>Message</span><textarea name="message" rows="2" maxlength="5000" placeholder="Hi David, …" required></textarea></label>
-    <div class="send"><button class="btn" type="submit">Contact</button><p role="status"></p></div>
-  </form>
+<footer class="end" id="contact">
+  <div class="cols">
+    <div class="ask">
+      <h2>I am looking for a developer job from February 2027, in Barcelona, remote or abroad</h2>
+      <a class="mail" href="mailto:dcalvoespases@gmail.com">dcalvoespases@gmail.com</a>
+    </div>
+    <form class="write" action="https://api.web3forms.com/submit" method="post">
+      <p class="head">New message</p>
+      <input type="hidden" name="subject" value="Website Message">
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="line"><span>To</span><b>David Calvo</b></div>
+      <label class="line"><span>From</span><input type="email" name="email" autocomplete="email" placeholder="Your email" required></label>
+      <label><span class="sr">Message</span><textarea name="message" rows="9" maxlength="5000" placeholder="Write your message" required></textarea></label>
+      <div class="send"><button type="submit">Contact</button><p role="status"></p></div>
+    </form>
+  </div>
   <nav aria-label="Links"><a class="link" href="David_Calvo_CV.pdf" target="_blank" rel="noopener">Open my CV</a><a class="link" href="https://www.linkedin.com/in/david-calvo-espases/">LinkedIn</a><a class="link" href="https://github.com/dcalvoespases">GitHub</a><a class="link src" href="https://github.com/dcalvoespases/dcalvoespases.github.io">Code of this website</a></nav>
 </footer>
-<script src="main.js?v=8" defer></script>
+<script src="main.js?v=9" defer></script>
 </body>
 </html>
