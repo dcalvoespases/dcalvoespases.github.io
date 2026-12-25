@@ -113,7 +113,7 @@ addEventListener('load', () => {
 });
 
 // contact form: Web3Forms sends it to my inbox. The access key is public by design: it can only write to my address
-const KEY = '';
+const KEY = '8d0fd09e-4bfb-44da-8701-743c106ee12b';
 const form = $('.write'), note = $('.send p'), send = $('.send button');
 const link = (text, href) => Object.assign(document.createElement('a'), { textContent: text, href, target: '_blank', rel: 'noopener' });
 form.onsubmit = async (e) => {
