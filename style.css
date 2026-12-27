@@ -107,7 +107,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
 .acb .phone:nth-child(2) { margin-top: 7%; }
 .widget { grid-area: 1 / 6 / 2 / -1; justify-self: end; align-self: center; width: min(27.5vw, 34rem); will-change: transform; filter: drop-shadow(0 1rem 1.4rem rgb(90 30 0 / .38)); }
 
-.cologne { --field: #1f3a70; --sh: rgb(0 0 0 / .5); color: #fff; }
+.cologne { --field: #0288d1; --sh: rgb(0 0 0 / .45); }
 .seasons { position: absolute; inset: 0; }
 .seasons button { position: absolute; top: 9%; width: min(28%, 37svh); left: calc(var(--i) * 24%); transition: transform .9s var(--out); transform: translateY(17%); }
 .seasons button:hover { transform: translateY(12%); }
@@ -120,8 +120,8 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
 @media (min-width: 62rem) { .project h3 { grid-row: 1; } .info, .shot { grid-row: 2; } .eco h3, .wasps h3 { grid-column: 1 / span 3; } .eco .shot, .wasps .shot { grid-row: 1 / span 2; } .names { grid-area: 1 / 4 / 2 / -1; align-self: center; } .names, .cologne .shot { margin-left: 2.5vw; } }
 /* one button over each season */
 .names { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
-.names button { min-height: 3.25rem; background: rgb(0 0 0 / .38); color: #fff; font-weight: 550; font-size: 1.1rem; transition: background-color .25s, color .25s; }
-.names button:hover { background: rgb(0 0 0 / .6); }
+.names button { min-height: 3.25rem; background: rgb(0 0 0 / .5); color: #fff; font-weight: 550; font-size: 1.1rem; transition: background-color .25s, color .25s; }
+.names button:hover { background: rgb(0 0 0 / .68); }
 .names button[aria-pressed=true] { background: #fff; color: var(--ink); }
 
 .wasps { --field: var(--yellow); --sh: rgb(70 45 0 / .55); }
