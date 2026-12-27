@@ -35,26 +35,6 @@ const tints = $$('.fields i', cologne);
 const season = (i) => { seasons.forEach((b, j) => b.style.setProperty('--z', 4 - Math.abs(i - j))); fade(tints, i); press(seasons, i); press(names4, i); };
 [seasons, names4].forEach((set) => set.forEach((b, i) => b.onclick = () => season(i)));
 
-// EcoMap: scan the item, then drop it in its bin
-const bins = $$('.bin[data-b]'), items = $$('.item'), things = $$('.things button'), cams = $$('.cam img'), answer = $('.answer');
-const where = ['Yellow bin: cans, cartons and plastic', 'Green bin: glass', 'Blue bin: paper and cardboard', 'Brown bin: food waste'];
-let t1, t2;
-function sort(i) {
-  clearTimeout(t1); clearTimeout(t2);
-  press(things, i); fade(cams, i); // the camera sees the same item
-  bins.forEach((b) => b.classList.remove('open'));
-  items.forEach((it) => { it.className.baseVal = 'item back'; });
-  items[i].getBoundingClientRect(); // start from the middle, not from the last bin
-  items[i].className.baseVal = 'item scan';
-  answer.textContent = 'Scanning…';
-  t1 = setTimeout(() => { bins[i].classList.add('open'); answer.textContent = where[i]; }, still.matches ? 0 : 600);
-  t2 = setTimeout(() => { items[i].classList.add('drop'); t2 = setTimeout(() => { bins[i].classList.remove('open'); items[i].className.baseVal = 'item back'; t2 = setTimeout(() => { items[i].className.baseVal = 'item scan'; }, 650); }, 900); }, still.matches ? 0 : 1000);
-}
-things.forEach((b, i) => b.onclick = () => sort(i));
-items[0].classList.add('scan');
-const eco = new IntersectionObserver(([e]) => { if (e.isIntersecting) { eco.disconnect(); if (answer.textContent.startsWith('Pick')) sort(0); } }, { threshold: .6 });
-eco.observe($('.sorter .bins'));
-
 // timeline bars draw themselves
 const rows = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); rows.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 $$('.row').forEach((r) => rows.observe(r));
