@@ -32,7 +32,7 @@ new IntersectionObserver(([e]) => { seen = e.isIntersecting; tick(); }).observe(
 // Cologne: the season colors the section
 const cologne = $('.cologne'), seasons = $$('.seasons button'), names4 = $$('.names button');
 const tints = $$('.fields i', cologne);
-const season = (i) => { seasons.forEach((b, j) => b.style.setProperty('--z', 4 - Math.abs(i - j))); fade(tints, i); press(seasons, i); press(names4, i); };
+const season = (i) => { seasons.forEach((b, j) => b.style.setProperty('--z', 4 - Math.abs(i - j))); fade(tints, i); press(seasons, i); press(names4, i); cologne.classList.toggle('light', i === 1 || i === 2); };
 [seasons, names4].forEach((set) => set.forEach((b, i) => b.onclick = () => season(i)));
 
 // timeline bars draw themselves
@@ -50,17 +50,9 @@ $$('.hero h1 span').forEach((el) => add(el, (y) => [wide.matches && y < heroH ? 
 add(stage, (y) => [0, wide.matches && y < heroH ? y * -.1 : null]);
 // the widget comes in from the right and stops beside the title
 add($('.widget'), function (y) { const p = clamp((this.top - y - H * .2) / (H * .7)); return [p * p * W * (wide.matches ? .45 : 1.05), 0]; });
-$$('[data-y]').forEach((el) => add(el, function (y) { const top = this.top - y; if (top < -H || top > H * 1.2) return null; return [0, el.dataset.y * Math.max(0, top - H * .22) * 1.6]; }));
 function measure() {
   H = innerHeight; W = innerWidth; heroH = hero.offsetHeight;
-  const base = $('#projects').getBoundingClientRect().top + scrollY;
-  let sum = base; const start = new Map();
-  $$('.project').forEach((p) => { start.set(p, sum); sum += p.offsetHeight; }); // sticky sections: where they would be
-  for (const m of movers) {
-    const box = m.el.closest('.project');
-    if (box) m.top = start.get(box) + m.el.parentElement.getBoundingClientRect().top - box.getBoundingClientRect().top;
-    else { let t = 0; for (let e = m.el; e; e = e.offsetParent) t += e.offsetTop; m.top = t; }
-  }
+  for (const m of movers) { let t = 0; for (let e = m.el; e; e = e.offsetParent) t += e.offsetTop; m.top = t; }
 }
 let running = false, last = 0;
 function frame(now) {

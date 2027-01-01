@@ -107,7 +107,8 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
 .acb .phone:nth-child(2) { margin-top: 7%; }
 .widget { grid-area: 1 / 6 / 2 / -1; justify-self: end; align-self: center; width: min(27.5vw, 34rem); will-change: transform; filter: drop-shadow(0 1rem 1.4rem rgb(90 30 0 / .38)); }
 
-.cologne { --field: #0288d1; --sh: rgb(0 0 0 / .45); }
+.cologne { --field: #28473C; --sh: rgb(0 0 0 / .45); color: #fff; }
+.cologne.light { color: var(--ink); }
 .seasons { position: absolute; inset: 0; }
 .seasons button { position: absolute; top: 9%; width: min(28%, 37svh); left: calc(var(--i) * 24%); transition: transform .9s var(--out); transform: translateY(17%); }
 .seasons button:hover { transform: translateY(12%); }
@@ -134,7 +135,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5
 .wasps .phone { grid-column: 2; grid-row: 1 / span 2; height: var(--t); }
 
 @media (min-width: 62rem) and (min-height: 43rem) {
-  .project { position: sticky; top: 0; height: 100svh; max-height: none; }
+  .project { height: 100svh; max-height: none; }
 }
 
 /* years */
